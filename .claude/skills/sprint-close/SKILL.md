@@ -86,6 +86,20 @@ Every sprint handoff shall be saved in the repo that owns the plan, at
   uncommitted handoff is lost with the container.
 - If a handoff with the same name exists, add `-2`, `-3` and so on. Never
   overwrite a handoff.
+- **Correcting a dated entry.** When a later sprint finds that a dated handoff
+  (or another dated record, such as a merged PR description) carries a wrong
+  label, value or status, either correct the entry itself or keep its text
+  unchanged. If you keep it, you shall add an unambiguous correction directly
+  beside it, so a future reference cannot accept the wrong value. The
+  correction:
+  - starts with `CORRECTED <YYYY-MM-DD>`, in bold;
+  - states the wrong value and the correct one;
+  - says the dated text is kept as a record and is not to be cited as
+    current;
+  - names where the record was fixed (file, handoff or PR).
+
+  For example: `CORRECTED 2026-11-28: this label is wrong. The
+  invalid-envelope callout is a Note, not a WARNING.`
 - The next sprint resumes with
   `/ce-handoff resume docs/handoffs/<file>.md`.
 
