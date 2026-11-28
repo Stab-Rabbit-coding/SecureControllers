@@ -1,6 +1,6 @@
 # Skills Index
 
-129 agent skills available under `.claude/skills/` in this repo (local Claude Code, and any cloud/web session running against this repo or branch). Token-optimized for lookup: scan the table for your task, then invoke the skill by directory name — do not read every `SKILL.md` to find the right one.
+130 agent skills available under `.claude/skills/` in this repo (local Claude Code, and any cloud/web session running against this repo or branch). Token-optimized for lookup: scan the table for your task, then invoke the skill by directory name — do not read every `SKILL.md` to find the right one.
 
 Regenerate with `python3 tools/build_skills_index.py` after adding, removing, or editing any skill. Machine-readable form: `index/skills.json`.
 
