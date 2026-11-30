@@ -117,6 +117,15 @@ Run each gate on the files in the snapshot:
   Document every remaining violation by rule and reason.
 - Run the repo's review checklist on the diff (Open-Secure-ESC:
   `AGENTS.md` §5).
+- **Standoff audit** (owner rule, Serenity-UAV 2026-11-30, applies to every
+  sprint and theme). For each keep-out, buffer, clearance or spacing margin the
+  sprint added or changed (in CAD, tool constants, optimiser inputs or briefs),
+  confirm it states its basis: a running clearance, a wall rule, a print
+  tolerance, or a best-estimate thermal or other physical need labelled
+  ESTIMATE or ASSUMED. A reserve for unfinished design must be dated, and
+  retired once that design exists. Remove any spacing with no basis, or list it
+  in the handoff as an open finding. Worked example: Serenity-UAV
+  `docs/THEME_N_DECISION_BRIEFS.md`, Brief K and its standoff audit.
 
 If a gate fails, fix the cause and re-run that gate. Never disable a check to
 pass it.
