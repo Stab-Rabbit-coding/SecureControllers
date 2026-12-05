@@ -38,7 +38,8 @@ Before step 1, read `references/subsystem-doc-scrub.md` and take one
 dependency-aware snapshot of the sprint's scope:
 
 1. List the files this sprint changed: `git diff --name-only <base>...HEAD`
-   plus uncommitted changes. `<base>` is the branch point from `main`.
+   plus staged, unstaged, and untracked changes. `<base>` is the branch point
+   from `main`.
 2. Classify every changed file by role:
    - **docs**: documentation and work records, in any format;
    - **code**: software, tests, scripts, build files and CI;
