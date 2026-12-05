@@ -47,6 +47,14 @@ When evidence conflicts or does not establish a claim, do not guess. Preserve
 the unresolved state, identify the conflicting sources and owner, and carry
 the item into the sprint handoff or the repository's work tracker.
 
+## Concluding that nothing depends on a change
+
+Do not accept "no dependents" on assertion alone. Search the repository's
+documents for each changed fact's terms and identifiers (names, values, part
+or interface designators) and read the ownership notes. Conclude "no
+dependent documents" only when the search finds none outside the changed
+files and history, and record the search terms in the handoff.
+
 ## Verify the scrub
 
 Check the resulting active claims against their authoritative sources, and

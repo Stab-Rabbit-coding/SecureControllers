@@ -63,6 +63,7 @@ and go on. Never skip a step to save tokens. Use its narrowest scope.
 1. **`/ce-doc-review`** in `mode:non-interactive`:
    - Review the plan and each active, changed or dependency-affected document
      in the "docs" group. Follow the repository's rules for generated files.
+     The plan is always in the review set, even when no work status changed.
    - Apply only the `safe_auto` fixes.
    - Carry the remaining findings to step 5.
 2. **`/ce-compound-refresh`** in `mode:non-interactive`:
