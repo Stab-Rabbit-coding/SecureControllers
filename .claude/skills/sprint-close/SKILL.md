@@ -1,10 +1,17 @@
 ---
 name: sprint-close
-description: "Close a sprint of a sprint-based plan (for example the Open-Secure-ESC 70 A nacelle-64 ESC plan). Runs ce-doc-review, ce-compound-refresh, ce-code-review, ce-compound, ce-handoff and ce-commit-push-pr in order, scoped to what the sprint touched. Use at the end of every sprint, or when a sprint hits its usage stop line."
+description: "Closeout: reconcile sprint changes with documentation in dependent subsystems, then produce a reviewed handoff and PR. Use when a sprint plan ends or reaches its usage stop line and needs a verified close-out."
 argument-hint: "<U-ID, e.g. U1> [plan path; default: the plan the sprint belongs to]"
 ---
 
 # Sprint Close
+
+**Outcome:** Leave the sprint's active change record and affected subsystem
+documentation consistent with verified work for reviewers and the next sprint.
+
+**Done:** Every step and applicable gate has run or is named as blocked,
+affected documents are reconciled or recorded as unresolved, and the handoff
+and PR reflect that state.
 
 Run this at the end of each sprint of a sprint-based plan under
 `docs/plans/`, for example Open-Secure-ESC's
@@ -13,8 +20,13 @@ it when a sprint reaches the plan's usage stop line (about 70 % of the usage
 window), even if the sprint is not finished. The repo's `AGENTS.md` (or
 `CLAUDE.md`) governs every step.
 
-The six steps run in a fixed order. Each step scopes its skill to what this
-sprint touched, which keeps the close-out inside the window.
+The six steps run in a fixed order. Scope the close-out to the sprint's
+changed files and the documentation in dependent subsystems that those
+changes could make stale. Do not audit unrelated subsystems.
+
+Tell the user when close-out starts and report substantial delays or blockers.
+Continue through the ordered steps in the same turn when possible, and report
+only completed steps as complete.
 
 ## Inputs
 
@@ -22,15 +34,25 @@ sprint touched, which keeps the close-out inside the window.
 - **Plan path** (optional): defaults to the plan in `docs/plans/` whose
   Implementation Units contain the U-ID. If more than one plan matches, ask.
 
-Before step 1, take one snapshot of the sprint's scope:
+Before step 1, read `references/subsystem-doc-scrub.md` and take one
+dependency-aware snapshot of the sprint's scope:
 
 1. List the files this sprint changed: `git diff --name-only <base>...HEAD`
    plus uncommitted changes. `<base>` is the branch point from `main`.
-2. Sort the files into three groups:
-   - **docs**: `*.md`;
-   - **code**: `*.py`, firmware sources and CI files;
-   - **design**: `*.kicad_*`, `*.json` specs and gerbers.
-3. Pass the snapshot to every step below. Do not re-scan the tree per step.
+2. Classify every changed file by role:
+   - **docs**: documentation and work records, in any format;
+   - **code**: software, tests, scripts, build files and CI;
+   - **design**: CAD/EDA sources, design data and fabrication outputs;
+   - **other**: any file not covered above, with its role identified.
+   Use repository conventions rather than assuming a file extension determines
+   its role.
+3. Identify the touched subsystem or subsystems, then add active documents
+   in dependent subsystems when the sprint's changes could have superseded
+   or shifted their claims, status, interfaces, or procedures. Include those
+   documents even when they are unchanged. Exclude unrelated subsystems.
+4. Mark generated documents and their source files so later steps update
+   the source and regenerate the output instead of editing the output.
+5. Pass this snapshot to every step below. Do not rebuild the scope per step.
 
 ## Steps
 
@@ -38,16 +60,17 @@ Run every step. If a step cannot run, record why in the handoff (step 5)
 and go on. Never skip a step to save tokens. Use its narrowest scope.
 
 1. **`/ce-doc-review`** in `mode:non-interactive`:
-   - Review the plan file, plus each new or changed doc in the "docs" group
-     except `TODO.md`.
+   - Review the plan and each active, changed or dependency-affected document
+     in the "docs" group. Follow the repository's rules for generated files.
    - Apply only the `safe_auto` fixes.
    - Carry the remaining findings to step 5.
 2. **`/ce-compound-refresh`** in `mode:non-interactive`:
-   - Give it a scope hint: the modules or directories the sprint touched.
+   - Give it a scope hint: the touched and dependency-affected modules or
+     directories.
    - Refresh only the `docs/solutions/` learnings that those paths make stale.
 3. **`/ce-code-review`** on the current branch:
    - If the "code" and "design" groups are empty, ask for a quick review.
-   - If either group has files, run the full review.
+   - If either group or the "other" group has files, run the full review.
    - The review is report-only. Fix real findings in the sprint, or carry
      them to step 5.
 4. **`/ce-compound`** in `mode:non-interactive depth:lightweight`:
@@ -58,8 +81,9 @@ and go on. Never skip a step to save tokens. Use its narrowest scope.
 5. **`/ce-handoff create <U-ID>`**, saved per the Handoff rule below. The
    handoff states:
    - what changed and the exit-gate result;
+   - which subsystems and dependent documents were reviewed or updated;
    - every open finding from steps 1–3;
-   - every `UNVERIFIED` item added, with its `TODO.md` line;
+   - every `UNVERIFIED` item added, with its owning work-record reference;
    - the budgets (mass in lbm, loss in W, clearance in in (mm));
    - the next sprint's first read (its plan section and files).
 6. **`/ce-commit-push-pr`**, after the gates and the close-out record
@@ -105,9 +129,10 @@ Every sprint handoff shall be saved in the repo that owns the plan, at
 
 ## Gates before step 6
 
-Run each gate on the files in the snapshot:
+Run each gate on changed and dependency-affected files in the snapshot:
 
-- `markdownlint-cli2` on changed `*.md` files, with the repo's own config.
+- `markdownlint-cli2` on Markdown documents in the snapshot, with the repo's
+  own config.
   If CI does not pin the linter version, say so in the handoff.
 - If the repo has `tools/precommit_doc_wording.py`, stage the changed docs
   first, then run it. It takes no arguments and checks staged `*.md` files
@@ -123,11 +148,13 @@ pass it.
 
 ## Close-out record (after the gates, before step 6)
 
-In the plan's owning `TODO.md` index line (Open-Secure-ESC: §19):
+Update the plan's owning work record according to the repository's source-of-
+truth rules. If the record is generated, update its source and regenerate it;
+do not hand-edit generated output. If the repo maintains the index directly:
 
 - check the line if the sprint's exit gate passed;
 - otherwise leave it open, with a dated note naming the blocker.
 
-The `TODO.md` line indexes the plan. Record the detail (what closed and why) in
-the plan's handoff and the build README first, then check or prune the §19
-line. If a gate result changes the handoff, update the handoff before step 6.
+Record the detail (what closed and why) in the plan's handoff and the relevant
+current-state documentation first, then update the index. If a gate result
+changes the handoff, update the handoff before step 6.
