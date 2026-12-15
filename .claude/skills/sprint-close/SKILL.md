@@ -20,6 +20,27 @@ it when a sprint reaches the plan's usage stop line (about 70 % of the usage
 window), even if the sprint is not finished. The repo's `AGENTS.md` (or
 `CLAUDE.md`) governs every step.
 
+## Tier and model routing
+
+Choose a tier before step 1 and state it in the handoff:
+
+- **Lean tier** (default when the sprint changed only docs, work records or
+  generated files, or when the usage window is nearly spent): steps 1, 2 and
+  4 run in their narrowest form (step 4 records "none" unless a lesson is
+  plain), step 3 asks for a quick review, and steps 5 and 6 run in full.
+- **Full tier** (any code, design or CI change, or a theme's last sprint):
+  every step at the scope set below.
+
+Both tiers run every step; the tier only sets each step's depth. Run the
+mechanical work (the scope snapshot, index regeneration, lint and the
+gates, commit and push) on a smaller model (Sonnet or Haiku) subagent when
+the harness offers one, and keep judgment steps (reviews, the lesson, the
+handoff) on the session model. If the repository's plan defines a weekly
+usage window (for example Serenity-UAV `docs/SPRINT_GOVERNANCE.md`, where
+usage resets Saturday and usually runs out by Monday), start close-out early
+enough in the window to finish it; a sprint may span several sessions, and
+an unfinished sprint still closes out through one handoff.
+
 The six steps run in a fixed order. Scope the close-out to the sprint's
 changed files and the documentation in dependent subsystems that those
 changes could make stale. Do not audit unrelated subsystems.
@@ -27,6 +48,9 @@ changes could make stale. Do not audit unrelated subsystems.
 Tell the user when close-out starts and report substantial delays or blockers.
 Continue through the ordered steps in the same turn when possible, and report
 only completed steps as complete.
+
+When the sprint is the last of its theme, run `theme-close` after this
+skill; it refreshes READMEs and writes the theme recap.
 
 ## Inputs
 
@@ -87,7 +111,11 @@ and go on. Never skip a step to save tokens. Use its narrowest scope.
    - every open finding from steps 1–3;
    - every `UNVERIFIED` item added, with its owning work-record reference;
    - the budgets (mass in lbm, loss in W, clearance in in (mm));
-   - the next sprint's first read (its plan section and files).
+   - the next sprint's first read (its plan section and files, with line
+     ranges);
+   - `supersedes:` set to the sprint's previous handoff, if any;
+   - the tier used and a `Usage:` line (model or models and session count;
+     `unknown` if not known).
 6. **`/ce-commit-push-pr`**, after the gates and the close-out record
    below are done:
    - Commit on the session's development branch.
@@ -153,6 +181,10 @@ Run each gate on changed and dependency-affected files in the snapshot:
   retired once that design exists. Remove any spacing with no basis, or list it
   in the handoff as an open finding. Worked example: Serenity-UAV
   `docs/THEME_N_DECISION_BRIEFS.md`, Brief K and its standoff audit.
+
+- If the repo has `tools/check_plan_status.py` (Serenity-UAV), run it: each
+  plan sprint section shall carry one `Current status` line, with older
+  status lines under `History`.
 
 If a gate fails, fix the cause and re-run that gate. Never disable a check to
 pass it.
