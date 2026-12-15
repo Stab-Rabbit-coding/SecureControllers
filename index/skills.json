@@ -978,10 +978,10 @@
   {
     "dir": "sprint-close",
     "name": "sprint-close",
-    "description": "Close a sprint of a sprint-based plan (for example the Open-Secure-ESC 70 A nacelle-64 ESC plan). Runs ce-doc-review, ce-compound-refresh, ce-code-review, ce-compound, ce-handoff and ce-commit-push-pr in order, scoped to what the sprint touched. Use at the end of every sprint, or when a sprint hits its usage stop line.",
+    "description": "Closeout: reconcile sprint changes with documentation in dependent subsystems, then produce a reviewed handoff and PR. Use when a sprint plan ends or reaches its usage stop line and needs a verified close-out.",
     "path": ".claude/skills/sprint-close",
     "category": "Misc",
-    "file_count": 1
+    "file_count": 2
   },
   {
     "dir": "statics-and-dynamics",

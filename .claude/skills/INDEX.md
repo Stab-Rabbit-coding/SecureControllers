@@ -183,5 +183,5 @@ For other reusable assets in this repo (datasheets, KiCad symbols/footprints, me
 | `decision-brief` | Write an Owner Decision Brief -- options for a design, part, spec or OD-x decision presented against the six required checks, each with a... |
 | `research` | Use before dispatching any research subagent or doing external lookups directly. The house layer over generic deep research: source order... |
 | `songwriting` | Use when writing, structuring, or polishing a song or its lyrics, including turning a rough idea or lyric sheet into a sectioned song wit... |
-| `sprint-close` | Close a sprint of a sprint-based plan (for example the Open-Secure-ESC 70 A nacelle-64 ESC plan). Runs ce-doc-review, ce-compound-refresh... |
+| `sprint-close` | Closeout: reconcile sprint changes with documentation in dependent subsystems, then produce a reviewed handoff and PR. Use when a sprint ... |
 | `svg-illustrator` | Hand-author stylised SVG illustrations - covers, figures, icons, diagrams - that read clearly at a glance and survive print-PDF rendering... |
