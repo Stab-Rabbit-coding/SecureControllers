@@ -49,6 +49,9 @@ Tell the user when close-out starts and report substantial delays or blockers.
 Continue through the ordered steps in the same turn when possible, and report
 only completed steps as complete.
 
+When the sprint is the last of its theme, run `theme-close` after this
+skill; it refreshes READMEs and writes the theme recap.
+
 ## Inputs
 
 - **U-ID** (required): the sprint's unit, for example `U1`.
