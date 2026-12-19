@@ -1010,7 +1010,7 @@
   {
     "dir": "theme-close",
     "name": "theme-close",
-    "description": "Close a theme of a multi-sprint plan: verify the exit gates and burndown, run the full check suite, refresh every affected README, write the lessons-learned recap, and hand off. Use when a theme's last sprint has closed, or the owner asks for a theme recap.",
+    "description": "Close a theme of a multi-sprint plan: verify the exit gates and burndown, run the full check suite, check and regenerate the dimensioned drawings, refresh every affected README, write the lessons-learned recap, and hand off. Use when a theme's last sprint has closed, or the owner asks for a theme recap.",
     "path": ".claude/skills/theme-close",
     "category": "Misc",
     "file_count": 1

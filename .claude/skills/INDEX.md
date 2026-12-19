@@ -185,4 +185,4 @@ For other reusable assets in this repo (datasheets, KiCad symbols/footprints, me
 | `songwriting` | Use when writing, structuring, or polishing a song or its lyrics, including turning a rough idea or lyric sheet into a sectioned song wit... |
 | `sprint-close` | Closeout: reconcile sprint changes with documentation in dependent subsystems, then produce a reviewed handoff and PR. Use when a sprint ... |
 | `svg-illustrator` | Hand-author stylised SVG illustrations - covers, figures, icons, diagrams - that read clearly at a glance and survive print-PDF rendering... |
-| `theme-close` | Close a theme of a multi-sprint plan: verify the exit gates and burndown, run the full check suite, refresh every affected README, write ... |
+| `theme-close` | Close a theme of a multi-sprint plan: verify the exit gates and burndown, run the full check suite, check and regenerate the dimensioned ... |
