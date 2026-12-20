@@ -1,0 +1,31 @@
+# TI ESD2CANFD24-Q1 -- two-channel 24 V ESD diode for CAN FD, SOT-23 (DBZ).
+# Verified 2026-12-20 (Claude Opus 5.5) against TI datasheet SLVSFW5D
+# (datasheets/ESD2CANxx24-Q1_SLVSFW5D.pdf): Figure 4-1 / Table 4-1 pin
+# functions (1, 2 = IO; 3 = GND), 24 V working voltage, 2.5 pF typical IO
+# capacitance (FD variant), package table DBZ (SOT-23, 3) 2.92 x 2.37 mm.
+recommendation = "Owner decision 2026-12-20 (Reep): replaces PRTR5V0U2X on Observer CAN (D5). PRTR5V0U2X standoff 5.5 V is below the CAN common-mode range and its VCC pin was grounded, clamping CAN_H. Orderable: ESD2CANFD24DBZRQ1."
+findings = ["Observer D5 used PRTR5V0U2X with VCC tied to PGND -- clamps CAN_H near 0.6 V."]
+footprint_check = "stock Package_TO_SOT_SMD:SOT-23 pad 1/2/3 numbering matches Figure 4-1 (IO, IO, GND)"
+
+[symbol]
+name = "ESD2CANFD24-Q1"
+reference = "D"
+manufacturer = "Texas Instruments"
+description = "Two-channel 24 V ESD protection diode for CAN FD, 2.5 pF, SOT-23 (DBZ)"
+keywords = "ESD TVS CAN CANFD automotive 24V"
+footprint = "Package_TO_SOT_SMD:SOT-23"
+fp_filters = "SOT?23*"
+
+[datasheet]
+doc = "TI ESD2CAN24-Q1, ESD2CANFD24-Q1, ESD2CANXL24-Q1 datasheet SLVSFW5D"
+url = "https://www.ti.com/lit/ds/symlink/esd2canfd24-q1.pdf"
+section = "Figure 4-1, Table 4-1; Section 5 specifications"
+
+[[packages]]
+code = "DBZ (SOT-23, 3)"
+pins = 3
+body = "2.92 x 2.37 mm"
+
+[pins]
+left = ["1 IO1 P", "2 IO2 P"]
+bottom = ["3 GND P"]
