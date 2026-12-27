@@ -15,6 +15,11 @@ Per-board net/pin documentation lives in the matching `*.md` files
 KiCad board coordinates (documented exception to the hull-frame standard,
 see root `CLAUDE.md`).
 
+**PB2-I size:** `pb2i_mechanical.json` holds the owner's caliper readings of the PocketBeagle 2 Industrial
+(2026-12-27) and the cape stacking rule. Every cape layout shall use it: 1.378 in (35.0 mm) wide, 2.205 in
+(56.0 mm) long with the USB-C shell, 0.354 in (9.0 mm) from the header socket face to the USB-C shell. The
+master is Serenity-UAV `avionics/kicad/pb2i_mechanical.json`; this copy is identical.
+
 ---
 
 ## DRC / routing work — what was done and what was not (2026-06-12)
