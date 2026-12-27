@@ -38,9 +38,9 @@ line,function,mpn,manufacturer,domicile,footprint,qty,zone,height_mm,datasheet,f
 36,TPS62933 inductor - not fitted (S36 picked TPSM828224),74438335033,Wurth Elektronik,Germany,Serenity-Custom:L_WE-MAPI_3015,0,power_entry,1.5,74438335033.pdf p.1 land,generator-cited
 37,RF rail buck-boost,TPS63031DSKR,Texas Instruments,US,NoNFO:TI_DSK0010A_WSON-10-1EP_2.5x2.5mm_P0.5mm_EP1.2x2mm,1,power_entry,0.8,Serenity avionics/datasheets/ti/tps63031.pdf DSK0010A Example Board Layout 4218903/C,regenerated-S35
 38,1V8 RF LDO,TLV75718PDBVR,Texas Instruments,US,Package_TO_SOT_SMD:SOT-23-5,1,power_entry,1.45,Serenity avionics/datasheets/ti/tlv757p.pdf DBV,kicad-lib-vs-ds
-39,PB2-I header rail P1 (male; PB2-I rides on top),TSM-118-04-L-DV-LC,Samtec,US,Serenity-Custom:PocketBeagle2_2x18_P1_TSM-DV-LC,1,logic,2.54,Serenity avionics/datasheets/samtec/samtec_tsm-dv-footprint.pdf,generator-cited
-40,PB2-I header rail P2,TSM-118-04-L-DV-LC,Samtec,US,Serenity-Custom:PocketBeagle2_2x18_P2_TSM-DV-LC,1,logic,2.54,Serenity avionics/datasheets/samtec/samtec_tsm-dv-footprint.pdf,generator-cited
-41,DSHOT/PWM header,TSM-108-01-L-DV,Samtec,US,Serenity-Custom:Samtec_TSM-108-01-x-DV,1,logic,2.54,Serenity avionics/datasheets/samtec/samtec_tsm-dv-footprint.pdf Rev F Fig 1,generator-cited
+39,PB2-I header rail P1 (male; PB2-I rides on top),TSM-118-04-L-DV-LC,Samtec,US,Serenity-Custom:PocketBeagle2_2x18_P1_TSM-DV-LC,1,logic,3.81,Serenity avionics/datasheets/samtec/samtec_tsm-dv-footprint.pdf,generator-cited
+40,PB2-I header rail P2,TSM-118-04-L-DV-LC,Samtec,US,Serenity-Custom:PocketBeagle2_2x18_P2_TSM-DV-LC,1,logic,3.81,Serenity avionics/datasheets/samtec/samtec_tsm-dv-footprint.pdf,generator-cited
+41,DSHOT/PWM header,TSM-108-01-L-DV,Samtec,US,Serenity-Custom:Samtec_TSM-108-01-x-DV,1,logic,9.65,Serenity avionics/datasheets/samtec/samtec_tsm-dv-footprint.pdf Rev F Fig 1,generator-cited
 42,5 V power entry,105313-1204,Molex,US,NoNFO:Molex_NanoFit_105313-1204_1x04_P2.50mm_Horizontal_Pegs,1,power_entry,7.0,REF-NFP-016 SD-105313-100 rev P1 sheet 1,generator-cited
 43,Field connectors 4-pin (CAN; RS-485; 1553; ETH x2),SM04B-GHS-TB(LF)(SN),JST,Japan,Connector_JST:JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal,5,iso_island,4.25,Serenity avionics/datasheets/jst/eGH.pdf,kicad-lib-vs-ds
 44,Fan connector 3-pin,SM03B-GHS-TB(LF)(SN),JST,Japan,Connector_JST:JST_GH_SM03B-GHS-TB_1x03-1MP_P1.25mm_Horizontal,1,logic,4.25,Serenity avionics/datasheets/jst/eGH.pdf,kicad-lib-vs-ds
