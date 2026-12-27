@@ -29,7 +29,7 @@ One carrier that merges the Serenity Pilot and TACCO capes onto one PocketBeagle
 | PB2-I header, option B+ | FITS, 2 spare (P2-35, P2-36) | `pin_ledger/pin_ledger.py --require B+` |
 | MCU, MSPM0G3519-Q1 RGZ-48 | FITS: 31 lines on 44 ports, 12 spare; SWD (PA19, PA20) and BSL invoke (PA18) kept free | `pin_ledger/mcu_ledger.py` |
 | Fit at Simon | PASS standing portrait (3.40 in vertical), shifted 0.04 in (1 mm) to starboard, harness zone to port. Landscape fails. Margin is 1 mm: re-run on the placed board's STEP in S38. | Serenity-UAV `tools/nonfo_simon_fit.py` |
-| Stack height | 0.777 in (19.74 mm) against the 0.81 in (20.5 mm) target | same |
+| Stack height | 0.616 in (15.64 mm), PB2-I as measured 2026-12-27, against the 0.81 in (20.5 mm) target | same |
 | Stack mass, pouched | 0.201 lbm (91.0 g) on a 1.6 mm board, 0.189 lbm (85.7 g) on 1.0 mm; limit below 107 g | same |
 | 5 V peak load | 3.12 A, 15.6 W (several lines assumed; see the zone contract) | same |
 
